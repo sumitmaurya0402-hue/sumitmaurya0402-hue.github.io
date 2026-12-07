@@ -24,8 +24,8 @@
 /* Layout: a puzzle game at night. Floating puzzle blocks drift behind everything (canvas); hero = player card with spotlight; career = level map; games = store cards. Dark-first. */
 :root{
   --bg:#0D1828; --bg-2:#112238; --surface:#152A44; --surface-2:#1B3555; --ink:#F5F0E8; --muted:#A3B4C8; --line:#25415F;
-  --gold:#FF6A14; --gold-ink:#1A0800; --gold-text:#FF8A3D; --mint:#4FE3C1; --mint-ink:#062A22; --name:#FF6A14; --name-shade:#A83A00; --wall:#1B2D48; --wall-2:#15253C; --wain:#173B3B; --wain-line:#0F2C2C; --floor:#3B2B22; --floor-line:#2C1F18; --wood:#7A5236; --wood-2:#553826; --sky:#0A1530; --sky-2:#22366A; --curtain:#5E4B3D; --lamp:rgba(255,140,60,.20); --night:1; --day:0; --screen:#0B1220;
-  --tile-a:255,106,20; --tile-b:79,227,193; --tile-c:120,160,255; --tile-alpha:.16;
+  --gold:#E5252A; --gold-ink:#FFFFFF; --gold-text:#FF5A5F; --mint:#4FE3C1; --mint-ink:#062A22; --name:#FF4D4D; --name-shade:#8E0F14; --wall:#1B2D48; --wall-2:#15253C; --wain:#173B3B; --wain-line:#0F2C2C; --floor:#3B2B22; --floor-line:#2C1F18; --wood:#7A5236; --wood-2:#553826; --sky:#0A1530; --sky-2:#22366A; --curtain:#5E4B3D; --lamp:rgba(255,140,60,.20); --night:1; --day:0; --screen:#0B1220;
+  --tile-a:229,37,42; --tile-b:79,227,193; --tile-c:120,160,255; --tile-alpha:.16;
   --shadow:0 8px 0 rgba(0,0,0,.28);
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -36,13 +36,13 @@
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#E6EEF6; --bg-2:#D9E5F0; --surface:#FFFFFF; --surface-2:#F1F6FB; --ink:#0F1F35; --muted:#4A5D75; --line:#C9D7E5;
-  --gold:#FF6A14; --gold-ink:#1A0800; --gold-text:#B84300; --mint:#12A586; --mint-ink:#FFFFFF; --name:#FE5A02; --name-shade:#B33E00; --wall:#E3EAF2; --wall-2:#D2DCE8; --wain:#BCD8CF; --wain-line:#9FC4B7; --floor:#BE9068; --floor-line:#A17550; --wood:#8A5E3B; --wood-2:#6C4930; --sky:#86C2F0; --sky-2:#D3ECFC; --curtain:#D8C2A3; --lamp:rgba(255,140,60,0); --night:0; --day:1; --screen:#0F1A2E;
-  --tile-a:255,106,20; --tile-b:18,165,134; --tile-c:70,110,230; --tile-alpha:.18;
+  --gold:#D61F26; --gold-ink:#FFFFFF; --gold-text:#B3141B; --mint:#12A586; --mint-ink:#FFFFFF; --name:#D61F26; --name-shade:#8E0F14; --wall:#E3EAF2; --wall-2:#D2DCE8; --wain:#BCD8CF; --wain-line:#9FC4B7; --floor:#BE9068; --floor-line:#A17550; --wood:#8A5E3B; --wood-2:#6C4930; --sky:#86C2F0; --sky-2:#D3ECFC; --curtain:#D8C2A3; --lamp:rgba(255,140,60,0); --night:0; --day:1; --screen:#0F1A2E;
+  --tile-a:229,37,42; --tile-b:18,165,134; --tile-c:70,110,230; --tile-alpha:.18;
   --shadow:0 8px 0 #C3D2E1; color-scheme:light}}
 :root[data-theme="light"]{
   --bg:#E6EEF6; --bg-2:#D9E5F0; --surface:#FFFFFF; --surface-2:#F1F6FB; --ink:#0F1F35; --muted:#4A5D75; --line:#C9D7E5;
-  --gold:#FF6A14; --gold-ink:#1A0800; --gold-text:#B84300; --mint:#12A586; --mint-ink:#FFFFFF; --name:#FE5A02; --name-shade:#B33E00; --wall:#E3EAF2; --wall-2:#D2DCE8; --wain:#BCD8CF; --wain-line:#9FC4B7; --floor:#BE9068; --floor-line:#A17550; --wood:#8A5E3B; --wood-2:#6C4930; --sky:#86C2F0; --sky-2:#D3ECFC; --curtain:#D8C2A3; --lamp:rgba(255,140,60,0); --night:0; --day:1; --screen:#0F1A2E;
-  --tile-a:255,106,20; --tile-b:18,165,134; --tile-c:70,110,230; --tile-alpha:.18;
+  --gold:#D61F26; --gold-ink:#FFFFFF; --gold-text:#B3141B; --mint:#12A586; --mint-ink:#FFFFFF; --name:#D61F26; --name-shade:#8E0F14; --wall:#E3EAF2; --wall-2:#D2DCE8; --wain:#BCD8CF; --wain-line:#9FC4B7; --floor:#BE9068; --floor-line:#A17550; --wood:#8A5E3B; --wood-2:#6C4930; --sky:#86C2F0; --sky-2:#D3ECFC; --curtain:#D8C2A3; --lamp:rgba(255,140,60,0); --night:0; --day:1; --screen:#0F1A2E;
+  --tile-a:229,37,42; --tile-b:18,165,134; --tile-c:70,110,230; --tile-alpha:.18;
   --shadow:0 8px 0 #C3D2E1; color-scheme:light}
 
 *{box-sizing:border-box}
@@ -105,7 +105,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .player{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:46/56}
 .spot{position:absolute;left:50%;top:10%;width:92%;aspect-ratio:1;translate:-50% 0;border-radius:50%;
   background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gold) 55%,transparent),color-mix(in srgb,var(--gold) 0%,transparent) 68%)}
-.disc{position:absolute;left:50%;top:16%;width:76%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(160deg,#FF8C42,#F2540A);
+.disc{position:absolute;left:50%;top:16%;width:76%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(160deg,#F0453F,#C8141B);
   box-shadow:inset 0 -14px 0 rgba(0,0,0,.14)}
 .player img.photo{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;translate:-50% 0;
   filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
@@ -370,7 +370,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .screen .bar2 b{color:var(--gold);font:600 1.5cqw/1 var(--mono);letter-spacing:.05em}
 .screen .grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:.4cqw;align-content:end}
 .screen .grid i{display:block;aspect-ratio:1;border-radius:.35cqw;background:#1E2E4C;transition:background .2s ease,transform .25s var(--pop)}
-.screen .grid i.g{background:#B79CFF}.screen .grid i.m{background:#4FE3C1}.screen .grid i.o{background:#FF6A14}.screen .grid i.b{background:#6F93FF}
+.screen .grid i.g{background:#B79CFF}.screen .grid i.m{background:#4FE3C1}.screen .grid i.o{background:#E5252A}.screen .grid i.b{background:#6F93FF}
 .screen .grid i.hit{transform:scale(1.25)}
 .screen .hint{font:700 1cqw/1 var(--body);color:#A3B4C8;text-align:center}
 .pad{position:absolute;left:56.25%;top:60.9%;width:6.9%;height:5.3%;border:0;padding:0;cursor:pointer;background:none}
@@ -465,7 +465,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .lb-nav:hover{background:rgba(255,255,255,.18)}.lb-nav:active{transform:scale(.92)}
 .lb-nav:disabled{opacity:.3;cursor:default}
 .lb-info{display:flex;flex-direction:column;gap:12px;min-width:0;padding-right:56px}
-.lb-game{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#FF8A3D}
+.lb-game{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#FF5A5F}
 .lb-count{font:700 14px/1 var(--body);color:rgba(245,240,232,.6);font-variant-numeric:tabular-nums}
 .lb-info h3{font:700 clamp(26px,3vw,38px)/1.08 var(--display);letter-spacing:-.025em;color:#fff}
 .lb-info p{margin:0;font:500 17px/1.6 var(--body);color:rgba(245,240,232,.84);max-width:42ch}
@@ -473,7 +473,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .lb-thumbs button{width:52px;height:96px;padding:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.18);background:#0B0F1A;cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease,transform .2s var(--pop)}
 .lb-thumbs button img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;max-width:none}
 .lb-thumbs button:hover{opacity:.85}
-.lb-thumbs button[aria-current="true"]{opacity:1;border-color:#FF6A14;transform:translateY(-3px)}
+.lb-thumbs button[aria-current="true"]{opacity:1;border-color:#E5252A;transform:translateY(-3px)}
 .lb-hint{font:600 13px/1 var(--body);color:rgba(245,240,232,.5);margin-top:4px}
 /* client card + landscape mode */
 .case.t-knight{--c1:#101C38;--c2:#2D4C8F;--acc:#9CC2FF;background:#16284E}
@@ -484,7 +484,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .case-cta.ghost:hover{background:rgba(255,255,255,.1)}
 .case.t-spook{--c1:#160A24;--c2:#4A1E6E;--acc:#9CFF6B;background:#22103A}
 .case.t-royal{--c1:#240C42;--c2:#6A2AA6;--acc:#FFB3E6;background:#3A1468}
-.client-badge{align-self:flex-start;font:800 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:8px;background:#FF6A14;color:#1A0800}
+.client-badge{align-self:flex-start;font:800 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:8px;background:#E5252A;color:#FFFFFF}
 .wallg.land .tilt{grid-template-columns:repeat(3,1fr);left:32%;width:96%}
 .wallg.land .track img{aspect-ratio:16/9;border-radius:12px}
 .lb-in.land{grid-template-columns:1fr;justify-items:center;gap:18px;width:min(1100px,100%)}
@@ -573,7 +573,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .vg-tag{display:flex;align-self:flex-start;align-items:center;gap:10px;margin:0 0 24px;color:rgba(255,255,255,.7);font:500 12px/1.3 "Inter",sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .vg-h1{margin:0;color:#fff;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;font-weight:400;font-size:clamp(2.8rem,8vw,7rem)}
 .vg-h1 span{display:block}
-.vg-h1 span:last-child{color:#FF6A14}
+.vg-h1 span:last-child{color:#FF3B3B}
 .vg-sub{margin:24px 0 0;max-width:28rem;color:rgba(255,255,255,.7);font:400 14px/1.65 "Inter",sans-serif}
 .vg-sub b{color:#fff;font-weight:700}
 .vg-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -588,7 +588,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
 .vg-stats div{display:flex;flex-direction:column}
 .vg-stats b{font:700 24px/1 "Inter",sans-serif;letter-spacing:-.02em;color:#fff}
 .vg-stats span{margin-top:6px;color:rgba(255,255,255,.5);font:500 9px/1.3 "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.vg a:focus-visible,.vg button:focus-visible,.vg-menu a:focus-visible,.vg-menu button:focus-visible{outline:2px solid #FF6A14;outline-offset:3px}
+.vg a:focus-visible,.vg button:focus-visible,.vg-menu a:focus-visible,.vg-menu button:focus-visible{outline:2px solid #E5252A;outline-offset:3px}
 @keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes scale-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
@@ -631,6 +631,22 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
   .vg-shade{background:linear-gradient(0deg,rgba(5,8,15,.92) 0%,rgba(5,8,15,.82) 55%,rgba(5,8,15,.6) 100%)}}
 @media (max-height:700px) and (min-width:768px){.vg-stats{margin-top:28px}.vg-cta{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){.vg-track{animation:none}.animate-fade-up,.animate-fade-up-delay-1,.animate-fade-up-delay-2,.animate-fade-up-delay-3,.animate-fade-up-delay-4{opacity:1;animation:none}}
+
+/* ===== Career list ===== */
+.cv{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.cv-row{display:grid;grid-template-columns:200px minmax(220px,280px) 1fr;gap:28px;align-items:start;padding:28px 0;border-bottom:2px solid var(--line)}
+.cv-when{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:600 14px/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.cv-now{font:800 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--gold-ink);padding:6px 9px;border-radius:6px}
+.cv-who{display:flex;align-items:center;gap:14px;min-width:0}
+.cv-logo{flex:none;width:48px;height:48px}
+.cv-who h3{font:800 24px/1.15 var(--body);letter-spacing:-.02em;margin:0}
+.cv-who span{display:block;margin-top:6px;font:600 15px/1.35 var(--body);color:var(--gold-text)}
+.cv-what{min-width:0}
+.cv-what p{margin:0;color:var(--muted);font-size:16px;line-height:1.6;max-width:60ch}
+.cv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cv-tags span{font:700 13px/1 var(--body);padding:8px 10px;border-radius:8px;background:var(--surface);border:1.5px solid var(--line)}
+.cv-row:not(.is-now) .cv-who h3{color:var(--ink)}
+@media (max-width:900px){.cv-row{grid-template-columns:1fr;gap:12px;padding:24px 0}.cv-when{flex-direction:row;align-items:center}}
 
 @media (max-width:860px){.player{width:min(100%,420px);aspect-ratio:48/55}}
 
@@ -893,20 +909,31 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
     <div class="wrap">
       <div class="head">
         <span class="label">Career</span>
-        <h2>Four levels so far.</h2>
-        <p>Three studios, then my own. Tap a stop to see what I did there.</p>
+        <h2>3 studios, then my own.</h2>
+        <p>3.5 years of game UI and 2D art at Arth I-Soft, mFinity InfoTech and Funcell Games, before I started FunMint Games.</p>
       </div>
-      <div class="map">
-        <div class="board" id="board">
-          <svg id="mapSvg" viewBox="0 0 1000 460" aria-hidden="true">
-            <path class="road-edge" id="pEdge"/>
-            <path class="road" id="pRoad"/>
-            <path class="road-done" id="pDone" pathLength="100"/>
-            <path class="road-next" id="pNext"/>
-          </svg>
-        </div>
-        <div class="card" id="card" aria-live="polite"></div>
-      </div>
+      <ol class="cv">
+        <li class="cv-row is-now">
+          <div class="cv-when"><span class="cv-now">Now</span><span>Sep 2026 – today</span></div>
+          <div class="cv-who"><span class="logo-tile cv-logo" role="img" aria-label="FunMint Games logo"></span><div><h3>FunMint Games</h3><span>Founder · Indie game developer</span></div></div>
+          <div class="cv-what"><p>My own studio. I design, build and publish mobile games on Google Play. 6 are live and 2 more are coming.</p><div class="cv-tags"><span>Game design</span><span>Game UI</span><span>Publishing</span></div></div>
+        </li>
+        <li class="cv-row">
+          <div class="cv-when"><span>Dec 2025 – Sep 2026</span></div>
+          <div class="cv-who"><div><h3>Funcell Games</h3><span>UI Designer</span></div></div>
+          <div class="cv-what"><p>In-game UI: HUD, main menu, shop and IAP, offer popups, rewards and settings. 9-slice buttons, panels and icons with every state, handed to the Unity team with layout specs.</p><div class="cv-tags"><span>HUD & menus</span><span>Shop & IAP</span><span>9-slice UI</span><span>Unity handoff</span></div></div>
+        </li>
+        <li class="cv-row">
+          <div class="cv-when"><span>Jul – Dec 2025</span></div>
+          <div class="cv-who"><div><h3>mFinity InfoTech</h3><span>Game Designer</span></div></div>
+          <div class="cv-what"><p>Game design and online graphics for mobile games: game screens, banners and promo creatives.</p><div class="cv-tags"><span>Game design</span><span>Game screens</span><span>Banners & promos</span></div></div>
+        </li>
+        <li class="cv-row">
+          <div class="cv-when"><span>Jan 2023 – Jun 2025</span></div>
+          <div class="cv-who"><div><h3>Arth I-Soft</h3><span>2D Game Designer</span></div></div>
+          <div class="cv-what"><p>2D game art: characters, backgrounds, props, icons and UI. Marketing visuals in Photoshop and game-ready sprites for the dev team.</p><div class="cv-tags"><span>Characters & props</span><span>Icons & UI</span><span>Game-ready sprites</span></div></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -973,15 +1000,15 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
   <g fill="#14213A"><rect x="1298" y="127" width="4" height="9" transform="rotate(0 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(30 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(60 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(90 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(120 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(150 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(180 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(210 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(240 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(270 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(300 1300 175)"/><rect x="1298" y="127" width="4" height="9" transform="rotate(330 1300 175)"/></g>
   <rect id="hH" class="clock-hand" x="1297" y="145" width="6" height="34" rx="3" fill="#14213A"/>
   <rect id="hM" class="clock-hand" x="1298.5" y="132" width="3" height="47" rx="2" fill="#14213A"/>
-  <circle cx="1300" cy="175" r="5" fill="#FF6A14"/>
+  <circle cx="1300" cy="175" r="5" fill="#E5252A"/>
   <!-- shelf with game boxes + trophy -->
   <rect class="wd2" x="1150" y="420" width="320" height="14" rx="3"/>
   <path d="M1170 434 l14 22 h8 l-6 -22 z M1430 434 l-14 22 h-8 l6 -22 z" class="wd2"/>
   <rect x="1172" y="338" width="34" height="82" rx="4" fill="#F5F0E8"/><rect x="1210" y="350" width="30" height="70" rx="4" fill="#4FE3C1"/>
-  <rect x="1244" y="330" width="36" height="90" rx="4" fill="#FF6A14"/><rect x="1284" y="356" width="30" height="64" rx="4" fill="#6F93FF"/>
+  <rect x="1244" y="330" width="36" height="90" rx="4" fill="#E5252A"/><rect x="1284" y="356" width="30" height="64" rx="4" fill="#6F93FF"/>
   <rect x="1178" y="352" width="22" height="5" rx="2" fill="#2A1B00" opacity=".4"/><rect x="1250" y="346" width="24" height="5" rx="2" fill="#2A1B00" opacity=".4"/>
-  <g transform="translate(1380 340)"><path d="M0 0 h50 v18 a25 25 0 0 1 -50 0 z" fill="#FF8A3D"/><path d="M0 6 h-12 a10 10 0 0 0 12 16 M50 6 h12 a10 10 0 0 1 -12 16" fill="none" stroke="#FF8A3D" stroke-width="5"/>
-    <rect x="20" y="42" width="10" height="20" fill="#D9530A"/><rect x="8" y="62" width="34" height="16" rx="3" fill="var(--wood-2)"/><text x="25" y="22" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#1A0800">4.8★</text></g>
+  <g transform="translate(1380 340)"><path d="M0 0 h50 v18 a25 25 0 0 1 -50 0 z" fill="#FF5A5F"/><path d="M0 6 h-12 a10 10 0 0 0 12 16 M50 6 h12 a10 10 0 0 1 -12 16" fill="none" stroke="#FF5A5F" stroke-width="5"/>
+    <rect x="20" y="42" width="10" height="20" fill="#B3141B"/><rect x="8" y="62" width="34" height="16" rx="3" fill="var(--wood-2)"/><text x="25" y="22" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">4.8★</text></g>
   <!-- floor plant -->
   <path class="pot" d="M120 760 h96 l-12 96 h-72 z"/><rect x="112" y="750" width="112" height="16" rx="5" fill="#A9552F"/>
   <path class="leaf" d="M168 752 C120 700 70 640 60 560 C120 600 160 660 168 752z"/><path class="leaf2" d="M168 752 C170 660 190 600 240 540 C250 620 210 690 168 752z"/>
@@ -999,9 +1026,9 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
   <rect x="350" y="650" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="432" y="678" width="36" height="6" rx="3" fill="var(--muted)"/><rect x="350" y="722" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="432" y="750" width="36" height="6" rx="3" fill="var(--muted)"/><rect x="350" y="794" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="432" y="822" width="36" height="6" rx="3" fill="var(--muted)"/><rect x="1050" y="650" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="1132" y="678" width="36" height="6" rx="3" fill="var(--muted)"/><rect x="1050" y="722" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="1132" y="750" width="36" height="6" rx="3" fill="var(--muted)"/><rect x="1050" y="794" width="200" height="62" rx="5" fill="none" stroke="var(--wood)" stroke-width="4"/><rect x="1132" y="822" width="36" height="6" rx="3" fill="var(--muted)"/>
   <!-- lamp -->
   <ellipse cx="400" cy="596" rx="38" ry="8" fill="#3A4660"/><path d="M400 594 L430 520 L468 478" fill="none" stroke="#3A4660" stroke-width="8" stroke-linecap="round"/>
-  <path d="M440 470 l46 -26 l22 40 l-46 14 z" fill="#FF6A14"/><circle cx="458" cy="488" r="7" fill="#FFD2B0" class="night"/>
+  <path d="M440 470 l46 -26 l22 40 l-46 14 z" fill="#E5252A"/><circle cx="458" cy="488" r="7" fill="#FFD2B0" class="night"/>
   <!-- pencil cup + mug -->
-  <rect x="500" y="556" width="34" height="42" rx="5" fill="#C8693E"/><rect x="506" y="532" width="5" height="28" fill="#6F93FF" transform="rotate(-8 508 546)"/><rect x="516" y="528" width="5" height="30" fill="#4FE3C1"/><rect x="525" y="534" width="5" height="26" fill="#FF6A14" transform="rotate(10 527 547)"/>
+  <rect x="500" y="556" width="34" height="42" rx="5" fill="#C8693E"/><rect x="506" y="532" width="5" height="28" fill="#6F93FF" transform="rotate(-8 508 546)"/><rect x="516" y="528" width="5" height="30" fill="#4FE3C1"/><rect x="525" y="534" width="5" height="26" fill="#E5252A" transform="rotate(10 527 547)"/>
   <rect x="1090" y="566" width="40" height="32" rx="6" fill="#F7F3EC"/><path d="M1130 574 a10 10 0 0 1 0 18" fill="none" stroke="#F7F3EC" stroke-width="6"/>
   <!-- desk plant -->
   <path class="pot" d="M1190 560 h56 l-6 38 h-44 z"/><path class="leaf" d="M1218 562 C1200 530 1180 510 1172 480 C1200 494 1214 520 1218 562z"/><path class="leaf2" d="M1218 562 C1226 520 1240 500 1266 484 C1262 520 1240 544 1218 562z"/>
@@ -1015,7 +1042,7 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
           <span class="grid" id="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="hint">Tap the screen or the gamepad</span>
         </button>
-        <button class="pad" type="button" id="pad" aria-label="Gamepad: tap to score a point"><svg viewBox="0 0 120 70"><path d="M20 10h80a18 18 0 0 1 17 22l-6 24a12 12 0 0 1-21 4l-8-10H38l-8 10a12 12 0 0 1-21-4L3 32A18 18 0 0 1 20 10z" fill="#3A4660"/><path d="M28 30h18M37 21v18" stroke="#F5F0E8" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="24" r="6" fill="#F5F0E8"/><circle cx="96" cy="34" r="6" fill="#4FE3C1"/><circle cx="72" cy="34" r="6" fill="#FF6A14"/><circle cx="84" cy="44" r="6" fill="#6F93FF"/></svg></button>
+        <button class="pad" type="button" id="pad" aria-label="Gamepad: tap to score a point"><svg viewBox="0 0 120 70"><path d="M20 10h80a18 18 0 0 1 17 22l-6 24a12 12 0 0 1-21 4l-8-10H38l-8 10a12 12 0 0 1-21-4L3 32A18 18 0 0 1 20 10z" fill="#3A4660"/><path d="M28 30h18M37 21v18" stroke="#F5F0E8" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="24" r="6" fill="#F5F0E8"/><circle cx="96" cy="34" r="6" fill="#4FE3C1"/><circle cx="72" cy="34" r="6" fill="#E5252A"/><circle cx="84" cy="44" r="6" fill="#6F93FF"/></svg></button>
       </div>
       <div class="links">
         <a class="lnk" href="https://wa.me/918780778682" target="_blank" rel="noopener"><span class="li wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 0 1 12 5zm-2.6 3.2c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a5.7 5.7 0 0 1-2.9-2.5c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg></span><span class="txt"><b>WhatsApp</b><small>+91 87807 78682</small></span><span class="arrow">↗</span></a>
@@ -1086,75 +1113,6 @@ h3,h4,.game h3,.soon-body h4,.card h3,.legend h3,.edu-card h3{font-family:var(--
     var day=d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'});
     clock.textContent='AHMEDABAD · '+t+' IST · '+day}catch(e){}}
   tick();setInterval(tick,15000);
-
-  /* ---------- level map ---------- */
-  var IC={
-    art:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>',
-    flow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/></svg>',
-    ui:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 7h6M9 11h6"/><rect x="9" y="15" width="6" height="3" rx="1"/></svg>',
-    play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="14.5" r="1" fill="currentColor"/></svg>',
-    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-  };
-  var levels=[
-    {name:'Arth I-Soft',role:'2D Game Designer',time:'Jan 2023 – Jun 2025',short:"'23 – '25",icon:'art',
-     text:'Created 2D game art: characters, backgrounds, props, icons and UI. Made marketing visuals in Photoshop and prepared game-ready sprites for the dev team.',skills:['Characters & props','Icons & UI','Game-ready sprites']},
-    {name:'mFinity InfoTech',role:'Game Designer',time:'Jul – Dec 2025',short:"Jul – Dec '25",icon:'flow',
-     text:'Worked on game design and online graphics for mobile games. Designed game screens, banners and promotional creatives.',skills:['Game design','Game screens','Banners & promos']},
-    {name:'Funcell Games',role:'UI Designer',time:'Dec 2025 – 30 Sep 2026',short:"'25 – Sep '26",icon:'ui',
-     text:'Designed in-game UI: HUD, main menu, shop/IAP, offer popups, rewards and settings. Built 9-slice buttons, panels and icons with all states for Unity, and handed off specs to developers.',skills:['HUD & menus','Shop & IAP','9-slice UI','Unity handoff']},
-    {name:'FunMint Games',role:'Indie Game Developer',time:'30 Sep 2026 – now',short:'Sep ’26 – now',icon:'play',now:true,
-     text:'My own studio. I design, build and publish my own mobile games on Google Play: 6 live, 2 coming soon.',skills:['Game design','Game UI','Publishing']}
-  ];
-  var LAYOUT={
-    wide:{vb:'0 0 1000 460',ratio:'1000/460',
-      pts:[[90,300],[320,140],[550,300],[770,140],[935,290]],
-      road:'M90 300 C200 300 210 140 320 140 S440 300 550 300 S660 140 770 140',
-      next:'M770 140 C860 140 850 290 935 290',
-      sides:['b','t','b','t','b']},
-    tall:{vb:'0 0 400 820',ratio:'400/820',
-      pts:[[90,740],[300,570],[100,400],[300,230],[150,80]],
-      road:'M90 740 C90 650 300 660 300 570 S100 490 100 400 S300 320 300 230',
-      next:'M300 230 C300 140 150 170 150 80',
-      sides:['r','l','r','l','r']}
-  };
-  var board=document.getElementById('board'), svg=document.getElementById('mapSvg'), card=document.getElementById('card');
-  var pEdge=document.getElementById('pEdge'),pRoad=document.getElementById('pRoad'),pDone=document.getElementById('pDone'),pNext=document.getElementById('pNext');
-  var wraps=[], nodes=[], cur=3, mqTall=matchMedia('(max-width: 640px)');
-  levels.concat([{lock:true,name:'Next level',short:'Locked'}]).forEach(function(l,i){
-    var w=document.createElement('div');w.className='lvl'+(l.now?' is-now':'')+(l.lock?' is-lock':'');
-    var b=document.createElement(l.lock?'div':'button');
-    b.className='node'+(l.now?' now':'')+(l.lock?' lock':'');
-    if(l.lock){b.innerHTML=IC.lock;b.setAttribute('aria-hidden','true')}
-    else{b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Level '+(i+1)+': '+l.name);b.addEventListener('click',function(){show(i)})}
-    w.appendChild(b);
-    var pl=document.createElement('div');pl.className='plate'+(l.now?' has-face':'');
-    var inner='<b>'+l.name+'</b><span>'+(l.lock?'Loading…':(l.now?'NOW · ':'')+l.short)+'</span>';
-    pl.innerHTML=l.now?'<i class="face" aria-hidden="true"></i><div class="txt">'+inner+'</div>':inner;
-    pl.querySelectorAll('i').forEach(function(x){x.style.fontStyle='normal'});
-    w.appendChild(pl);board.appendChild(w);wraps.push(w);if(!l.lock)nodes.push(b);
-  });
-  function layout(){
-    var L=mqTall.matches?LAYOUT.tall:LAYOUT.wide, vb=L.vb.split(' ').map(Number);
-    svg.setAttribute('viewBox',L.vb);board.style.aspectRatio=L.ratio;
-    [pEdge,pRoad,pDone].forEach(function(p){p.setAttribute('d',L.road)});pNext.setAttribute('d',L.next);
-    wraps.forEach(function(w,i){var pt=L.pts[i];w.style.left=(pt[0]/vb[2]*100)+'%';w.style.top=(pt[1]/vb[3]*100)+'%';
-      w.classList.remove('side-r','side-l','side-t','side-b');if(L.sides)w.classList.add('side-'+L.sides[i])});
-  }
-  layout();mqTall.addEventListener('change',layout);
-  function show(i){
-    cur=i;var l=levels[i];
-    nodes.forEach(function(n,k){n.setAttribute('aria-pressed',k===i?'true':'false')});
-    card.innerHTML=(l.now?'<div class="ico logo" role="img" aria-label="FunMint Games logo"></div>':'<div class="ico" aria-hidden="true">'+IC[l.icon]+'</div>')+
-      '<div class="card-txt"><span class="eyebrow">Level '+(i+1)+(l.now?' · <span class="live">Now playing</span>':' · Done')+'</span>'+
-      '<h3>'+l.name+'</h3><span class="meta">'+l.role+' <span>· '+l.time+'</span></span><p>'+l.text+'</p>'+
-      '<div class="skills">'+l.skills.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div></div>'+
-      '<div class="nav-lv"><span class="count">'+(i+1)+' / '+levels.length+'</span><div class="steps">'+
-      '<button class="btn icon-btn" type="button" data-d="-1" aria-label="Previous level"'+(i===0?' disabled':'')+'>←</button>'+
-      '<button class="btn icon-btn" type="button" data-d="1" aria-label="Next level"'+(i===levels.length-1?' disabled':'')+'>→</button></div></div>';
-    card.classList.remove('card-enter');void card.offsetWidth;card.classList.add('card-enter');
-  }
-  card.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b&&!b.disabled)show(cur+ +b.dataset.d)});
-  show(3);
 
   /* ---------- room clock ---------- */
   var hH=document.getElementById('hH'),hM=document.getElementById('hM');
